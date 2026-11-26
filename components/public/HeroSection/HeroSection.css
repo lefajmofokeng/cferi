@@ -2,12 +2,11 @@
 .ouaken-hero {
   position: relative;
   width: 100%;
-  min-height: 85vh;
-  min-height: 640px;
+  min-height: 92vh;
   scroll-margin-top: 80px;
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center; /* align-items: flex-end;*/
   background-color: #f3ede7;
   font-family:'Google Sans Flex','Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: #1a1a1a;
@@ -59,14 +58,14 @@
 /* Left Hero Content */
 .ouaken-hero-left {
   flex: 1;
-  max-width: 680px;
+  max-width: 700px;
   color: #ffffff;
 }
 
 .ouaken-hero-title {
-  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1;
   letter-spacing: -0.03em;
   margin: 0 0 20px 0;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -93,7 +92,7 @@
   align-items: center;
   justify-content: center;
   height: 48px;
-  padding: 9px 28px;
+  padding: 7px 28px;
   background-color: #ffffff;
   color: #0f0f0f;
   font-size: 0.95rem;

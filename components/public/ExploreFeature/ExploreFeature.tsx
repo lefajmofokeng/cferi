@@ -12,10 +12,11 @@ export default function ExploreFeature({
       <div className="explore-feature-container">
         {/* Top Header */}
         <header className="explore-feature-header">
-          <h2 className="explore-feature-title">Maluti Incubation on the rise</h2>
-          <p className="explore-feature-subtitle">
-            Discover the latest product features from Adobe.
-          </p>
+          <h2 className="explore-feature-title">Level Up® with a unified infrastructure solution designed for modern enterprises.</h2>
+          
+          {/*<p className="explore-feature-subtitle">
+            Discover the latest product features from Maluti Cferi.
+          </p>*/}
         </header>
 
         {/* Feature Image Card Container */}
@@ -31,10 +32,10 @@ export default function ExploreFeature({
         <div className="explore-feature-footer">
           <div className="explore-footer-text">
             <h3 className="explore-footer-title">
-              Turn AI signals into business impact with Adobe Brand Visibility.
+             What’s new in AI, creativity, and customer experience.
             </h3>
             <p className="explore-footer-caption">
-              Get the intelligence and tools to win customers in AI searches.
+              Get the intelligence and tools to win clients in Maluti AI searches.
             </p>
           </div>
           <a href="#learn-more" className="explore-footer-link">

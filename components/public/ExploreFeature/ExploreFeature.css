@@ -1,8 +1,8 @@
 /* Section Outer Wrapper */
 .explore-feature-section {
   width: 100%;
-  background-color: #ffffff;
-  padding: 150px 20px;
+  background-color: #f4f4f4;
+  padding: 200px 20px;
   scroll-margin-top: 80px;
   font-family: inherit;
   color: #111111;
@@ -25,12 +25,12 @@
 }
 
 .explore-feature-title {
-  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  color: #000000;
+  letter-spacing: -0.04em;
+  color: #1a1a1a;
   margin: 0 0 10px 0;
-  line-height: 1.1;
+  line-height: 1;
 }
 
 .explore-feature-subtitle {
@@ -45,7 +45,7 @@
   width: 100%;
   aspect-ratio: 12 / 6;
   min-height: 340px;
-  border-radius: 7px;
+  border-radius: 15px;
   overflow: hidden;
   background-color: #0f172a;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);

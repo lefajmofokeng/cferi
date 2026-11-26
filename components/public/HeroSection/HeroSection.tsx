@@ -21,8 +21,8 @@ export default function HeroSection({ id = "hero-section" }: HeroSectionProps) {
         {/* Left Headline & Action Group */}
         <div className="ouaken-hero-left">
           <h1 className="ouaken-hero-title">
-            The bar?
-            We raise that.
+            Match skills with needs,
+            track hours, and coordinate social initiatives.
           </h1>
           <p className="ouaken-hero-description">
             We obsess over every. little. detail. In everything we do, we hold ourselves to the very highest of standards.

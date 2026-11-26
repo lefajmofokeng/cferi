@@ -13,9 +13,9 @@
 .chatbot-bubble {
   width: 3.5rem;
   height: 3.5rem;
-  border-radius: 9999px;
-  background: #ffffff;
-  color: #1a73e8;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #4298f4, #8400ff, #ea9335);
+  color: #ffffff;
   
   font-size: 1.25rem;
   cursor: pointer;

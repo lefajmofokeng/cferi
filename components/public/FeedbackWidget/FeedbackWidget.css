@@ -8,7 +8,7 @@
   background: linear-gradient(to right, #fed7aa, #fde68a);
   padding: 1.5rem 4rem;
   min-height: 300px;
-  box-sizing: border-box;
+  box-sizing: border-box; 
 }
 
 .feedback-widget__container--row {
