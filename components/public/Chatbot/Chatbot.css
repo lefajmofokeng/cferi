@@ -257,8 +257,8 @@
 /* Fullscreen Mobile View & Hidden Floating Bubble */
 @media (max-width: 600px) {
   .chatbot-widget {
-    bottom: 0;
-    right: 0;
+    bottom: 1.2rem;
+    right: 1.2rem;
   }
 
   .chatbot-panel {

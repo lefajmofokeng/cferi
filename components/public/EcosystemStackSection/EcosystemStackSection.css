@@ -170,6 +170,11 @@
   transform: scale(1.05);
 }
 
+@media (min-width: 768px) {
+  .ecosystem-stack {
+    padding: 150px 0;
+  }
+}
 @media (min-width: 1024px) {
   .ecosystem-stack__heading {
     font-size: 3rem;
