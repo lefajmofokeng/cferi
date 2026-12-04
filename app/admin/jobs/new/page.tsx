@@ -3,6 +3,14 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import JobSectionsEditor, {
+  cleanSections,
+  type JobSection,
+} from "@/components/admin/JobSectionsEditor";
+import JobDocumentsEditor, {
+  cleanDocuments,
+  type JobDocument,
+} from "@/components/admin/JobDocumentsEditor";
 
 export default function NewJobPostPage() {
   const router = useRouter();
@@ -18,6 +26,10 @@ export default function NewJobPostPage() {
   const [status, setStatus] = useState("draft");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [sections, setSections] = useState<JobSection[]>([]);
+  const [documents, setDocuments] = useState<JobDocument[]>([
+  { label: "CV", required: true },
+  ]); 
 
   function slugify(value: string) {
     return value
@@ -44,6 +56,8 @@ export default function NewJobPostPage() {
       application_url: applicationUrl || null,
       closing_date: closingDate || null,
       status,
+      sections: cleanSections(sections),
+      application_documents: cleanDocuments(documents),
     });
 
     if (error) {
@@ -164,6 +178,8 @@ export default function NewJobPostPage() {
           />
         </div>
 
+        <JobSectionsEditor value={sections} onChange={setSections} />
+        <JobDocumentsEditor value={documents} onChange={setDocuments} />
         <div>
           <label className="block text-sm font-medium mb-1">Status</label>
           <select

@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 import { notFound } from "next/navigation";
 import ShareButtons from "@/components/public/ShareButtons";
 import type { Metadata } from "next";
+import JobApplicationForm from "@/components/public/JobApplicationForm";
 
 export async function generateMetadata({
   params,
@@ -41,8 +42,9 @@ export default async function JobDetailPage({
   const { data: job, error } = await supabase
     .from("job_posts")
     .select(
-      "title, company_name, location, employment_type, description, requirements, application_url, closing_date"
-    )
+      "id, title, company_name, location, employment_type, description, requirements, application_url, closing_date, sections"
+        )
+
     .eq("slug", slug)
     .eq("status", "published")
     .single();
@@ -82,6 +84,20 @@ export default async function JobDetailPage({
         </>
       )}
 
+      {Array.isArray(job.sections) &&
+      job.sections
+        .filter(
+          (s: { title: string; content: string }) => s.title?.trim() && s.content?.trim()
+        )
+        .map((s: { title: string; content: string }, i: number) => (
+          <div key={i} className="mb-6">
+            <h2 className="text-xl font-medium mb-2">{s.title}</h2>
+            <div className="text-gray-700 leading-relaxed whitespace-pre-wrap">
+              {s.content}
+            </div>
+          </div>
+        ))}
+
       {job.application_url && (
         <a
           href={job.application_url}
@@ -92,6 +108,12 @@ export default async function JobDetailPage({
           Apply for this position
         </a>
       )}
+
+      {!(
+  job.closing_date &&
+  new Date(`${job.closing_date}T23:59:59`) < new Date()
+) && <JobApplicationForm jobId={job.id} jobTitle={job.title} />}
+
       <div className="mt-8 pt-6 border-t border-gray-200">
       <ShareButtons
         url={`${process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"}/jobs/${slug}`}

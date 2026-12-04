@@ -56,6 +56,8 @@ export default function AdminTeamManagement({ id = "admin-team-management" }: { 
 
   const [applicationsOpen, setApplicationsOpen] = useState(true);
   const [togglingApplications, setTogglingApplications] = useState(false);
+  const [jobApplicationsOpen, setJobApplicationsOpen] = useState(false);
+  const [togglingJobApplications, setTogglingJobApplications] = useState(false);
 
   async function handleResetPassword(targetUserId: string) {
     setResetting(true);
@@ -88,6 +90,13 @@ export default function AdminTeamManagement({ id = "admin-team-management" }: { 
       .eq("key", "applications_open")
       .single();
     if (settingData) setApplicationsOpen(settingData.value);
+
+    const { data: jobSettingData } = await supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "job_applications_open")
+      .single();
+    if (jobSettingData) setJobApplicationsOpen(jobSettingData.value);
 
     const {
       data: { user },
@@ -134,6 +143,20 @@ export default function AdminTeamManagement({ id = "admin-team-management" }: { 
       if (!error) setApplicationsOpen(newValue);
       setTogglingApplications(false);
     }
+
+  async function handleToggleJobApplications() {
+    setTogglingJobApplications(true);
+    const supabase = createClient();
+    const newValue = !jobApplicationsOpen;
+
+    const { error } = await supabase
+      .from("site_settings")
+      .update({ value: newValue })
+      .eq("key", "job_applications_open");
+
+    if (!error) setJobApplicationsOpen(newValue);
+    setTogglingJobApplications(false);
+  }  
 
   async function handleSaveProfile(e: React.FormEvent) {
     e.preventDefault();
@@ -293,6 +316,32 @@ export default function AdminTeamManagement({ id = "admin-team-management" }: { 
       : applicationsOpen
       ? "Close Applications"
       : "Open Applications"}
+  </button>
+</div>
+
+      <div className="mb-8 flex items-center justify-between bg-gray-50 border border-gray-200 rounded p-4 max-w-md">
+  <div>
+    <p className="text-sm font-medium text-gray-900">Online Job Applications</p>
+    <p className="text-xs text-gray-500">
+      {jobApplicationsOpen
+        ? "Applicants can apply online"
+        : "Online applications are off (hand-in only)"}
+    </p>
+  </div>
+  <button
+    onClick={handleToggleJobApplications}
+    disabled={togglingJobApplications}
+    className={`px-4 py-2 rounded text-sm font-medium disabled:opacity-50 ${
+      jobApplicationsOpen
+        ? "bg-red-50 text-red-700 hover:bg-red-100"
+        : "bg-green-50 text-green-700 hover:bg-green-100"
+    }`}
+  >
+    {togglingJobApplications
+      ? "Updating..."
+      : jobApplicationsOpen
+      ? "Turn Off"
+      : "Turn On"}
   </button>
 </div>
 

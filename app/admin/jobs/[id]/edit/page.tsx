@@ -1,9 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
+import JobSectionsEditor, {
+  cleanSections,
+  type JobSection,
+} from "@/components/admin/JobSectionsEditor";
+import JobDocumentsEditor, {
+  cleanDocuments,
+  type JobDocument,
+} from "@/components/admin/JobDocumentsEditor";
 
 export default function EditJobPostPage() {
   const router = useRouter();
@@ -22,6 +30,8 @@ export default function EditJobPostPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [sections, setSections] = useState<JobSection[]>([]);
+  const [documents, setDocuments] = useState<JobDocument[]>([]);
 
   useEffect(() => {
     async function loadJob() {
@@ -29,7 +39,7 @@ export default function EditJobPostPage() {
       const { data, error } = await supabase
         .from("job_posts")
         .select(
-          "title, slug, company_name, location, employment_type, description, requirements, application_url, closing_date, status"
+          "title, slug, company_name, location, employment_type, description, requirements, application_url, closing_date, status, sections, application_documents"
         )
         .eq("id", params.id)
         .single();
@@ -47,6 +57,8 @@ export default function EditJobPostPage() {
         setApplicationUrl(data.application_url ?? "");
         setClosingDate(data.closing_date ?? "");
         setStatus(data.status);
+        setSections((data.sections as JobSection[]) ?? []);
+        setDocuments((data.application_documents as JobDocument[]) ?? []);
       }
       setLoading(false);
     }
@@ -72,6 +84,8 @@ export default function EditJobPostPage() {
         application_url: applicationUrl || null,
         closing_date: closingDate || null,
         status,
+        sections: cleanSections(sections),
+        application_documents: cleanDocuments(documents),
       })
       .eq("id", params.id);
 
@@ -207,6 +221,8 @@ export default function EditJobPostPage() {
           />
         </div>
 
+        <JobSectionsEditor value={sections} onChange={setSections} />
+        <JobDocumentsEditor value={documents} onChange={setDocuments} />
         <div>
           <label className="block text-sm font-medium mb-1">Status</label>
           <select
